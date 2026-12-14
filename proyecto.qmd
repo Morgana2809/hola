@@ -151,7 +151,7 @@ library(knitr)
 
 Datos.hoja.2 <- read.csv("Datos_hoja_2.csv", sep = ";", skip = 1)
 
-# Extraemos las columnas por su número exacto (2 = Ciclo, 3 = Número de células, 5 = Volumen sin outliers)
+
 Datos.hoja.2$Ciclo <- Datos.hoja.2[[2]]
 Datos.hoja.2$Num_Celulas <- as.numeric(gsub(",", ".", Datos.hoja.2[[3]]))
 Datos.hoja.2$Volumen <- as.numeric(gsub(",", ".", Datos.hoja.2[[5]]))
@@ -169,6 +169,40 @@ tabla2 <- Datos.hoja.2 |>
 kable(tabla2, caption = "Tabla 2. Número y volumen (μm³) de células de almacenamiento por ciclo de desecación.")
 
 
+```
+
+```{r}
+ggplot(tabla2, aes(x = factor(Ciclo), y = Celulas_Media)) +
+  geom_col(fill = "#008080", width = 0.65) +
+  geom_errorbar(
+    aes(ymin = pmax(0, Celulas_Media - Celulas_DE), 
+        ymax = Celulas_Media + Celulas_DE),
+    width = 0.2, color = "black"
+  ) +
+  labs(
+    title = "A. Número de células de almacenamiento por ciclo",
+    x = "Ciclo de desecación (0 = Control)",
+    y = "Número medio de células"
+  ) +
+  theme_minimal(base_size = 12) +
+  theme(axis.text.x = element_text(angle = 25, hjust = 1))
+```
+
+```{r}
+ggplot(tabla2, aes(x = factor(Ciclo), y = Volumen_Media)) +
+  geom_col(fill = "#e69f00", width = 0.65) +
+  geom_errorbar(
+    aes(ymin = pmax(0, Volumen_Media - Volumen_DE), 
+        ymax = Volumen_Media + Volumen_DE),
+    width = 0.2, color = "black"
+  ) +
+  labs(
+    title = "B. Volumen de células de almacenamiento por ciclo",
+    x = "Ciclo de desecación (0 = Control)",
+    y = "Volumen celular medio (μm³)"
+  ) +
+  theme_minimal(base_size = 12) +
+  theme(axis.text.x = element_text(angle = 25, hjust = 1))
 ```
 
 ## Conclusión
