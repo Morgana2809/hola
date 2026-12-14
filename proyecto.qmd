@@ -20,10 +20,10 @@ library(ggplot2)
 library(dplyr)
 library(readr)
 
-Datos.hoja.1 <- read.csv("C:/Users/ASUS/Downloads/Datos hoja 1.csv", sep=";")
+Datos.hoja.1 <- read.csv("Datos_hoja_1.csv", sep = ";")
 View(Datos.hoja.1)
 
-Datos.hoja.2 <- read.csv("C:/Users/ASUS/Downloads/Datos hoja 2.csv", sep=";")
+Datos.hoja.2 <- read.csv("Datos_hoja_2.csv", sep = ";")
 View(Datos.hoja.2)
 
 
