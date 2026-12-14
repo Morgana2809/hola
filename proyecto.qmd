@@ -143,6 +143,34 @@ ggplot(datos_morfologia, aes(x = factor(Ciclo), y = Proporcion, fill = Estado)) 
 
 ```
 
+```{r}
+#| label: tabla-celulas
+
+library(dplyr)
+library(knitr)
+
+Datos.hoja.2 <- read.csv("Datos_hoja_2.csv", sep = ";", skip = 1)
+
+# Extraemos las columnas por su número exacto (2 = Ciclo, 3 = Número de células, 5 = Volumen sin outliers)
+Datos.hoja.2$Ciclo <- Datos.hoja.2[[2]]
+Datos.hoja.2$Num_Celulas <- as.numeric(gsub(",", ".", Datos.hoja.2[[3]]))
+Datos.hoja.2$Volumen <- as.numeric(gsub(",", ".", Datos.hoja.2[[5]]))
+
+tabla2 <- Datos.hoja.2 |> 
+  group_by(Ciclo) |> 
+  summarise(
+    n = sum(!is.na(Num_Celulas)),
+    Celulas_Media = round(mean(Num_Celulas, na.rm = TRUE), 1),
+    Celulas_DE = round(sd(Num_Celulas, na.rm = TRUE), 1),
+    Volumen_Media = round(mean(Volumen, na.rm = TRUE), 1),
+    Volumen_DE = round(sd(Volumen, na.rm = TRUE), 1)
+  )
+
+kable(tabla2, caption = "Tabla 2. Número y volumen (μm³) de células de almacenamiento por ciclo de desecación.")
+
+
+```
+
 ## Conclusión
 
 ## Referencias
