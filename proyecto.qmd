@@ -41,7 +41,7 @@ La desecación repetida sin alimentación causará un deterioro fisiológico y e
 
 ## Metodología
 
-Se tomaron datos analizados provienentes del estudio experimental de [@czernekova2016], *Experimentally Induced Repeated Anhydrobiosis in the Eutardigrade Richtersius coronifer*, depositados en el repositorio público Dryad y descargados el 12 de diciembre de 2026.
+Se tomaron datos analizados provienentes del estudio experimental de [@czernekova2016a], *Experimentally Induced Repeated Anhydrobiosis in the Eutardigrade Richtersius coronifer*, depositados en el repositorio público Dryad y descargados el 12 de diciembre de 2026.
 
 En el estudio analizan **420 especímenes** adultos recolectados de cojines de musgo (*Orthotrichum cupulatum*) en Öland, Suecia: **400 individuos** sometidos a ciclos consecutivos de desecación (24 horas a 95 % de humedad relativa) y rehidratación (5 horas) sin alimentación, más **20 especímenes control** mantenidos hidratados. Tras cada ciclo, seleccionaron aleatoriamente 10 animales sobrevivientes para análisis morfométricos y celulares (80 especímenes en total).
 
@@ -201,6 +201,31 @@ ggplot(tabla2, aes(x = factor(Ciclo), y = Volumen_Media)) +
     y = "Volumen celular medio (μm³)"
   ) +
   theme_classic()
+```
+
+```{r}
+
+summary(aov(Survival.rate.... ~ factor(Desiccation.cycle), data = Datos.hoja.1))
+```
+
+```{r}
+summary(aov(Proportion.semi.tun ~ factor(Desiccation.cycle), data = Datos.hoja.1))
+```
+
+```{r}
+summary(aov(Num_Celulas ~ factor(Ciclo), data = Datos.hoja.2))
+```
+
+```{r}
+summary(aov(Volumen ~ factor(Ciclo), data = Datos.hoja.2))
+```
+
+```{r}
+cor.test(Datos.hoja.1$Desiccation.cycle, Datos.hoja.1$Survival.rate....)
+```
+
+```{r}
+cor.test(Datos.hoja.1$Proportion.semi.tun, Datos.hoja.1$Survival.rate....)
 ```
 
 ## Conclusión
