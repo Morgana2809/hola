@@ -184,8 +184,7 @@ ggplot(tabla2, aes(x = factor(Ciclo), y = Celulas_Media)) +
     x = "Ciclo de desecación (0 = Control)",
     y = "Número medio de células"
   ) +
-  theme_minimal(base_size = 12) +
-  theme(axis.text.x = element_text(angle = 25, hjust = 1))
+  theme_classic()
 ```
 
 ```{r}
@@ -201,8 +200,7 @@ ggplot(tabla2, aes(x = factor(Ciclo), y = Volumen_Media)) +
     x = "Ciclo de desecación (0 = Control)",
     y = "Volumen celular medio (μm³)"
   ) +
-  theme_minimal(base_size = 12) +
-  theme(axis.text.x = element_text(angle = 25, hjust = 1))
+  theme_classic()
 ```
 
 ## Conclusión
