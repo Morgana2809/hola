@@ -119,7 +119,7 @@ ggplot(Tabla1)+
 
 ```
 
-Figura 2.
+**Figura 2**. *Tasa de supervivencia atraves de los ciclos de desecación.*
 
 Se visualiza la tendencia descendente de la tasa de supervivencia promedio desde el ciclo 1 hasta el ciclo 6, acompañada de un aumento en la dispersión (desviación estándar) hacia los ciclos finales.
 
@@ -156,6 +156,8 @@ ggplot(datos_morfologia, aes(x = factor(Ciclo), y = Proporcion, fill = Estado)) 
   ) +
   theme_classic()
 ```
+
+**Figura 3.** *Proporción media de individuos atraves de los ciclos de desecación.*
 
 Se observa la comparación entre morfologías muestra un incremento marcado en las barras correspondientes al estado de semi-tonel durante los ciclos 5 y 6
 
@@ -205,6 +207,8 @@ ggplot(tabla2, aes(x = factor(Ciclo), y = Celulas_Media)) +
   theme_classic()
 ```
 
+**Figura 4.** *numero promedio de celulas con respecto al ciclo de desecación*
+
 Se evidencia la reducción en el número promedio de células de almacenamiento en los ciclos 5 y 6 frente a los primeros tratamientos.
 
 ```{r}
@@ -222,6 +226,8 @@ ggplot(tabla2, aes(x = factor(Ciclo), y = Volumen_Media)) +
   ) +
   theme_classic()
 ```
+
+**Figura 5.** *Volumen celular respecto al ciclo de desecación.*
 
 Se muestra una distribución homogénea en la altura de las barras correspondientes al volumen celular medio entre el control y los seis ciclos de desecación, sin diferencias significativas entre grupos.
 
