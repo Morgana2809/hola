@@ -31,11 +31,11 @@ View(Datos.hoja.2)
 
 ## Introducción
 
-La disponibilidad de agua es uno de los factores ecológicos y evolutivos más determinantes para la vida terrestre, para sobrevivir a la sequía temporal, organismos como los tardígrados desarrollan la anhidrobiosis, un estado metabólico reversible en el que pierden casi toda su agua corporal y detienen su metabolismo. Aunque permanecer en este estado no consume energía, los procesos fisiológicos necesarios para entrar y salir de él sí representan un alto costo energético y pueden provocar daños celulares acumulados.
+La disponibilidad de agua es uno de los factores ecológicos y evolutivos más determinantes para la vida terrestre, para sobrevivir a la sequía temporal, organismos como los tardígrados desarrollan la anhidrobiosis, un estado metabólico reversible en el que pierden casi toda su agua corporal y detienen su metabolismo. Aunque permanecer en este estado no consume energía, los procesos fisiológicos necesarios para entrar y salir de él sí representan un alto costo energético y pueden provocar daños celulares acumulados[@clegg2001].
 
 El sistema de estudio de esta investigación se centra en el eutardígrado *Richtersius coronifer*, un animal microscópico de aproximadamente 653 μm de longitud cuya población está compuesta casi exclusivamente por hembras. Los especímenes analizados fueron extraídos de un ecosistema semiterrestre, específicamente de cojines de musgo (*Orthotrichum cupulatum*) ubicados en el hábitat de Alvar, en la isla de Öland, Suecia. Analizar esta especie bajo ciclos repetidos de desecación es fundamental porque, en sus microhábitats naturales (musgos y líquenes), los tardígrados enfrentan sequías recurrentes e impredecibles; sin embargo, se desconocen los límites fisiológicos y energéticos de cuántas veces consecutivas pueden sobrevivir a este proceso sin alimentarse para reponer sus reservas.[@czernekova2016a] Frente a esto ¿Cuál es el límite de ciclos consecutivos de desecación y rehidratación que puede soportar *Richtersius coronifer* en ausencia de alimento, y cómo afecta este estrés repetido a su morfología y a sus células de almacenamiento?
 
-Hipotesis:
+**Hipotesis:**
 
 La desecación repetida sin alimentación causará un deterioro fisiológico y energético progresivo en *R. coronifer*, disminuyendo su tasa de supervivencia, la correcta formación de toneles y la cantidad, tamaño y división (mitosis) de sus células de almacenamiento.
 
@@ -56,6 +56,8 @@ En el estudio analizan **420 especímenes** adultos recolectados de cojines de m
 | **Longitud corporal** | Dependiente (morfometrica) | Cuantitativa | Longitud total desde el extremo anterior al posterior |
 | **Contenido intestinal** | Dependiente(Morfometrica) | Categorica ordinal | Nivel de llenado intestinal |
 | **Numero de celulas de almacenamiento** | Dependiente | Cuantitativa discreta | Conteo manual del total de celulas de almacenamiento |
+
+Para el análisis estadístico y contraste de hipótesis se aplicó un Análisis de Varianza de una vía (ANOVA), adecuado para detectar diferencias significativas entre las medias de los distintos ciclos de desecación (tratados como factor categórico) sobre la supervivencia, la formación de semi-toneles y las variables celulares. Complementariamente, se realizó un análisis de correlación lineal de Pearson, idóneo para cuantificar la fuerza y dirección de la asociación entre las variables cuantitativas del estudio.
 
 ## Analisis y Resultado
 
@@ -228,29 +230,41 @@ Se muestra una distribución homogénea en la altura de las barras correspondien
 summary(aov(Survival.rate.... ~ factor(Desiccation.cycle), data = Datos.hoja.1))
 ```
 
+El análisis de varianza reveló diferencias estadísticamente significativas en la supervivencia de *Richtersius coronifer* a través de los seis ciclos de desecación (p \< 0.001). Este resultado permite rechazar la hipótesis nula y confirma que el número de eventos consecutivos de anhidrobiosis tiene un efecto determinante en la mortalidad de la población.
+
 ```{r}
 summary(aov(Proportion.semi.tun ~ factor(Desiccation.cycle), data = Datos.hoja.1))
 ```
+
+Se encontraron diferencias altamente significativas en la proporción de individuos que quedaron en estado de semi-tonel entre los distintos ciclos (p \< 0.001). Con ello se rechaza la hipótesis nula, demostrando que la incapacidad de completar la contracción corporal varía según el ciclo y aumenta significativamente en las últimas exposiciones.
 
 ```{r}
 summary(aov(Num_Celulas ~ factor(Ciclo), data = Datos.hoja.2))
 ```
 
+La prueba indicó diferencias significativas en el conteo total de células de almacenamiento entre el grupo control y los ciclos de desecación (p \< 0.001). Esto respalda el rechazo de la hipótesis nula, evidenciando una disminución real en la cantidad de células tras múltiples ciclos en ayuno.
+
 ```{r}
 summary(aov(Volumen ~ factor(Ciclo), data = Datos.hoja.2))
 ```
+
+A diferencia del conteo celular, el análisis no mostró diferencias estadísticamente significativas en el volumen promedio de las células de almacenamiento entre los tratamientos (p \> 0.05). Por lo tanto, no se rechaza la hipótesis nula, lo que indica que el tamaño individual de las células remanentes se mantiene constante a lo largo del experimento.
 
 ```{r}
 cor.test(Datos.hoja.1$Desiccation.cycle, Datos.hoja.1$Survival.rate....)
 ```
 
+Se detectó una correlación lineal negativa fuerte y estadísticamente significativa entre ambas variables (p \< 0.001), lo que demuestra que a medida que aumenta el número de ciclos consecutivos, la tasa de supervivencia disminuye de manera proporcional.
+
 ```{r}
 cor.test(Datos.hoja.1$Proportion.semi.tun, Datos.hoja.1$Survival.rate....)
 ```
 
+El análisis arrojó una correlación negativa significativa (p \< 0.001), indicando que el incremento en la proporción de tardígrados que no logran formar un tonel completo está directamente asociado con la caída en la supervivencia poblacional.
+
 ## Discusión 
 
-Los resultados confirman parcialmente nuestra hipótesis, demostrando que la anhidrobiosis repetida en condiciones de ayuno impone un límite fisiológico severo a *Richtersius coronifer*, restringiendo su supervivencia a un máximo de seis ciclos. Aunque permanecer seco no consume energía, los procesos de entrada (contracción y síntesis de bioprotectores) y salida (rehidratación y reparación celular) sí demandan un alto costo energético acumulativo que el animal no puede reponer sin alimento.
+Los resultados confirman parcialmente la hipótesis, demostrando que la anhidrobiosis repetida en condiciones de ayuno impone un límite fisiológico severo a *Richtersius coronifer*, restringiendo su supervivencia a un máximo de seis ciclos. Aunque permanecer seco no consume energía, los procesos de entrada (contracción y síntesis de bioprotectores) y salida (rehidratación y reparación celular) sí demandan un alto costo energético acumulativo que el animal no puede reponer sin alimento.
 
 Este agotamiento energético explica la estrecha relación entre la mortalidad en los últimos ciclos y el aumento de individuos que fallan en formar un tonel completo (*semi-tonel*). Al debilitarse la función muscular necesaria para contraerse adecuadamente, el cuerpo pierde agua demasiado rápido, lo que impide estabilizar sus membranas celulares y provoca daños irreversibles al rehidratarse.
 
@@ -259,5 +273,7 @@ A nivel celular, la caída significativa en el número de células de almacenami
 Finalmente, al comparar estos datos con otros eutardígrados como *Macrobiotus* sp. y *Milnesium tardigradum*, se observa que *R. coronifer* es particularmente vulnerable cuando la desecación repetida ocurre en ayuno. Ecológicamente, esto demuestra que su supervivencia en musgos y líquenes no solo depende de resistir la sequía, sino de contar con periodos de humedad lo suficientemente largos para alimentarse y recuperar sus reservas antes de volver a desecarse.
 
 ## Conclusión
+
+En ausencia de alimento, la tolerancia de *Richtersius coronifer* a la anhidrobiosis repetida está limitada a un máximo de seis ciclos consecutivos, umbral determinado por el agotamiento energético que provoca tanto la disminución significativa de sus células de almacenamiento como fallos biomecánicos para contraerse en estado de tonel completo . Para la biología y conservación del Caribe colombiano especialmente en ecosistemas altamente estacionales y vulnerables al cambio climático como el bosque seco tropical, este hallazgo demuestra que la persistencia de la microfauna edáfica y epífita, no solo depende de su capacidad fisiológica para resistir la sequía, sino de la conservación de microhábitats sombreados que retengan humedad el tiempo suficiente para que estos organismos puedan alimentarse y recuperar sus reservas celulares entre eventos de desecación cada vez más frecuentes.
 
 ## Referencias
