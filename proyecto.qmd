@@ -70,9 +70,14 @@ ggplot(Datos.hoja.1, aes(x = Desiccation.cycle, y = Survival.rate....)) +
   ) +
   theme_classic()
 
+
 ```
 
+**Figura 1**. *Dispersión entre Tasa de supervivencia y Ciclo de desecación.*
+
 ```{r}
+
+
 
 library(knitr)
 
