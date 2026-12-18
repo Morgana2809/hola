@@ -95,6 +95,8 @@ kable(Tabla1, caption = "Tabla1. Tasa de supervivencia (%) y proporciones morfol
 
 ```
 
+Resumen de datos estadisticos con valores promedios y desviación estandar de las replicas por ciclo de desecación , se logra observar que la tasa de supervivencia promedio se mantiene por encima del 94 % durante los dos primeros ciclos, desciende de forma gradual entre los ciclos 3 y 5, y alcanza su valor más bajo en el ciclo 5.
+
 ```{r}
 library(tidyr)
 
@@ -115,6 +117,10 @@ ggplot(Tabla1)+
 
 ```
 
+Figura 2.
+
+Se visualiza la tendencia descendente de la tasa de supervivencia promedio desde el ciclo 1 hasta el ciclo 6, acompañada de un aumento en la dispersión (desviación estándar) hacia los ciclos finales.
+
 ```{r}
 
 datos_morfologia <- Tabla1 |> 
@@ -130,6 +136,10 @@ datos_morfologia <- Tabla1 |>
                names_to = "Estado", 
                values_to = "Proporcion")
 
+
+```
+
+```{r}
 ggplot(datos_morfologia, aes(x = factor(Ciclo), y = Proporcion, fill = Estado)) +
   geom_col(position = position_dodge(width = 0.7), width = 0.65) +
   scale_fill_manual(
@@ -143,10 +153,9 @@ ggplot(datos_morfologia, aes(x = factor(Ciclo), y = Proporcion, fill = Estado)) 
     fill = "Estado morfológico"
   ) +
   theme_classic()
-
-
-
 ```
+
+Se observa la comparación entre morfologías muestra un incremento marcado en las barras correspondientes al estado de semi-tonel durante los ciclos 5 y 6
 
 ```{r}
 #| label: tabla-celulas
@@ -176,6 +185,8 @@ kable(tabla2, caption = "Tabla 2. Número y volumen (μm³) de células de almac
 
 ```
 
+La tabla 2 presenta el tamaño de muestra válido, la media y la desviación estándar del conteo y volumen de las células de almacenamiento desde el grupo control hidratado (ciclo 0) hasta el ciclo 6. Los promedios muestran una disminución en el número total de células reconocibles a partir del quinto ciclo en comparación con el control y los ciclos iniciales, mientras que los valores promedio del volumen celular, oscilan dentro de un rango similar a lo largo de todos los grupos.
+
 ```{r}
 ggplot(tabla2, aes(x = factor(Ciclo), y = Celulas_Media)) +
   geom_col(fill = "#008080", width = 0.65) +
@@ -192,6 +203,8 @@ ggplot(tabla2, aes(x = factor(Ciclo), y = Celulas_Media)) +
   theme_classic()
 ```
 
+Se evidencia la reducción en el número promedio de células de almacenamiento en los ciclos 5 y 6 frente a los primeros tratamientos.
+
 ```{r}
 ggplot(tabla2, aes(x = factor(Ciclo), y = Volumen_Media)) +
   geom_col(fill = "#e69f00", width = 0.65) +
@@ -207,6 +220,8 @@ ggplot(tabla2, aes(x = factor(Ciclo), y = Volumen_Media)) +
   ) +
   theme_classic()
 ```
+
+Se muestra una distribución homogénea en la altura de las barras correspondientes al volumen celular medio entre el control y los seis ciclos de desecación, sin diferencias significativas entre grupos.
 
 ```{r}
 
@@ -232,6 +247,16 @@ cor.test(Datos.hoja.1$Desiccation.cycle, Datos.hoja.1$Survival.rate....)
 ```{r}
 cor.test(Datos.hoja.1$Proportion.semi.tun, Datos.hoja.1$Survival.rate....)
 ```
+
+## Discusión 
+
+Los resultados confirman parcialmente nuestra hipótesis, demostrando que la anhidrobiosis repetida en condiciones de ayuno impone un límite fisiológico severo a *Richtersius coronifer*, restringiendo su supervivencia a un máximo de seis ciclos. Aunque permanecer seco no consume energía, los procesos de entrada (contracción y síntesis de bioprotectores) y salida (rehidratación y reparación celular) sí demandan un alto costo energético acumulativo que el animal no puede reponer sin alimento.
+
+Este agotamiento energético explica la estrecha relación entre la mortalidad en los últimos ciclos y el aumento de individuos que fallan en formar un tonel completo (*semi-tonel*). Al debilitarse la función muscular necesaria para contraerse adecuadamente, el cuerpo pierde agua demasiado rápido, lo que impide estabilizar sus membranas celulares y provoca daños irreversibles al rehidratarse.
+
+A nivel celular, la caída significativa en el número de células de almacenamiento (celomocitos) demuestra el consumo directo de las reservas de lípidos y glucógeno durante las transiciones. Sin embargo, el hecho de que el volumen de las células restantes no disminuyera indica que las células no se encogen gradualmente, sino que se degradan por completo sin posibilidad de reponerse por mitosis debido a la falta de alimento.
+
+Finalmente, al comparar estos datos con otros eutardígrados como *Macrobiotus* sp. y *Milnesium tardigradum*, se observa que *R. coronifer* es particularmente vulnerable cuando la desecación repetida ocurre en ayuno. Ecológicamente, esto demuestra que su supervivencia en musgos y líquenes no solo depende de resistir la sequía, sino de contar con periodos de humedad lo suficientemente largos para alimentarse y recuperar sus reservas antes de volver a desecarse.
 
 ## Conclusión
 
