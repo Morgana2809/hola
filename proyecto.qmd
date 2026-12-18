@@ -7,6 +7,8 @@ format:
     toc: true
     code-fold: true
     self-contained: true
+  pdf:
+    toc: true
     execute:
     warning: false
     message: false
